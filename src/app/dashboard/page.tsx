@@ -1,9 +1,10 @@
 import GamificationProfile from '@/components/dashboard/gamification-profile';
+import Leaderboard from '@/components/dashboard/leaderboard';
 import PaymentVerification from '@/components/dashboard/payment-verification';
 import TaskList from '@/components/dashboard/task-list';
-import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { ArrowLeft } from 'lucide-react';
+import Link from 'next/link';
 
 export default function DashboardPage() {
   return (
@@ -11,11 +12,11 @@ export default function DashboardPage() {
       <header className="sticky top-0 z-10 w-full border-b bg-card shadow-sm">
         <div className="container mx-auto flex h-16 items-center justify-between px-4 md:px-6">
           <h1 className="text-2xl font-bold text-primary">Student Dashboard</h1>
-           <Link href="/">
-              <Button variant="outline">
-                 <ArrowLeft className="mr-2 h-4 w-4" />
-                 Back to Home
-              </Button>
+          <Link href="/">
+            <Button variant="outline">
+              <ArrowLeft className="mr-2 h-4 w-4" />
+              Back to Home
+            </Button>
           </Link>
         </div>
       </header>
@@ -26,6 +27,7 @@ export default function DashboardPage() {
           </div>
           <div className="space-y-6 lg:space-y-8">
             <GamificationProfile />
+            <Leaderboard />
             <PaymentVerification />
           </div>
         </div>

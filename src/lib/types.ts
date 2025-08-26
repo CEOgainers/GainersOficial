@@ -24,3 +24,10 @@ export interface HighlightedContent {
     text: string;
     commentId: string | null;
 }
+
+export interface LeaderboardEntry {
+  rank: number;
+  name: string;
+  xp: number;
+  avatarUrl: string;
+}
