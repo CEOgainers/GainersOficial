@@ -66,10 +66,10 @@ export default function LandingPage() {
             <Link href="#testimonials" className="text-sm font-medium hover:text-primary transition-colors">Testimonials</Link>
           </nav>
           <div className="flex items-center gap-2">
-             <Link href="/dashboard">
+             <Link href="/auth/signin">
               <Button variant="outline">Sign In</Button>
             </Link>
-            <Link href="/dashboard">
+            <Link href="/auth/signin">
                 <Button>Get Started</Button>
             </Link>
           </div>
@@ -127,7 +127,7 @@ export default function LandingPage() {
                   </CardContent>
                   <CardFooter className="flex flex-col items-center gap-4 pt-6">
                     <p className="text-3xl font-bold text-primary">{service.price}</p>
-                     <Link href="/dashboard" className="w-full">
+                     <Link href="/auth/signin" className="w-full">
                         <Button className="w-full">Get Started</Button>
                     </Link>
                   </CardFooter>
