@@ -1,14 +1,18 @@
+
 "use client";
 
 import { createContext, useState, useEffect, ReactNode } from 'react';
-import { User, onAuthStateChanged, signInWithPopup, GoogleAuthProvider, signOut } from 'firebase/auth';
+import { User, onAuthStateChanged, signInWithPopup, GoogleAuthProvider, signOut, createUserWithEmailAndPassword, updateProfile, signInWithEmailAndPassword } from 'firebase/auth';
 import { auth } from '@/lib/firebase';
 import { useToast } from '@/hooks/use-toast';
+import { type SignUpFormValues, type SignInFormValues } from '@/lib/types';
 
 interface AuthContextType {
   user: User | null;
   loading: boolean;
   signInWithGoogle: () => Promise<void>;
+  signUpWithEmail: (values: SignUpFormValues) => Promise<void>;
+  signInWithEmail: (values: SignInFormValues) => Promise<void>;
   logout: () => Promise<void>;
 }
 
@@ -41,6 +45,34 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   };
 
+  const signUpWithEmail = async (values: SignUpFormValues) => {
+    setLoading(true);
+    try {
+      const userCredential = await createUserWithEmailAndPassword(auth, values.email, values.password);
+      await updateProfile(userCredential.user, { displayName: values.name });
+      setUser(userCredential.user);
+      toast({ title: "Account created successfully!" });
+    } catch (error) {
+       console.error("Error signing up", error);
+       toast({ title: "Sign up failed", description: "An account with this email may already exist.", variant: 'destructive' });
+    } finally {
+        setLoading(false);
+    }
+  }
+
+  const signInWithEmail = async (values: SignInFormValues) => {
+    setLoading(true);
+    try {
+      await signInWithEmailAndPassword(auth, values.email, values.password);
+      toast({ title: "Signed in successfully!" });
+    } catch (error) {
+        console.error("Error signing in", error);
+        toast({ title: "Sign in failed", description: "Invalid email or password.", variant: 'destructive' });
+    } finally {
+        setLoading(false);
+    }
+  }
+
   const logout = async () => {
     setLoading(true);
     try {
@@ -58,6 +90,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     user,
     loading,
     signInWithGoogle,
+    signUpWithEmail,
+    signInWithEmail,
     logout,
   };
 

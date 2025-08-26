@@ -3,11 +3,20 @@
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
+import { Input } from '@/components/ui/input';
+import { Separator } from '@/components/ui/separator';
 import { useAuth } from '@/hooks/use-auth';
+import { useToast } from '@/hooks/use-toast';
+import { zodResolver } from '@hookform/resolvers/zod';
 import { GraduationCap } from 'lucide-react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
+import { useForm } from 'react-hook-form';
+import * as z from 'zod';
+import { type SignInFormValues } from '@/lib/types';
+
 
 // Using inline SVGs for brand icons as lucide-react doesn't have them.
 const GoogleIcon = (props: React.SVGProps<SVGSVGElement>) => (
@@ -17,16 +26,30 @@ const GoogleIcon = (props: React.SVGProps<SVGSVGElement>) => (
     </svg>
 );
 
+const signInFormSchema = z.object({
+  email: z.string().email({ message: "Please enter a valid email." }),
+  password: z.string().min(1, { message: "Password is required." }),
+});
+
 
 export default function SignInPage() {
-    const { user, signInWithGoogle, loading } = useAuth();
+    const { user, signInWithGoogle, signInWithEmail, loading } = useAuth();
     const router = useRouter();
+
+    const form = useForm<SignInFormValues>({
+        resolver: zodResolver(signInFormSchema),
+        defaultValues: { email: "", password: "" },
+    });
 
     useEffect(() => {
         if (user) {
             router.push('/dashboard');
         }
     }, [user, router]);
+    
+    const onSubmit = (values: SignInFormValues) => {
+        signInWithEmail(values);
+    };
 
     return (
         <Card className="w-full max-w-md shadow-2xl">
@@ -38,6 +61,49 @@ export default function SignInPage() {
                 <CardDescription>Sign in to access your student dashboard.</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
+                 <Form {...form}>
+                    <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+                         <FormField
+                            control={form.control}
+                            name="email"
+                            render={({ field }) => (
+                                <FormItem>
+                                    <FormLabel>Email</FormLabel>
+                                    <FormControl>
+                                        <Input type="email" placeholder="name@example.com" {...field} />
+                                    </FormControl>
+                                    <FormMessage />
+                                </FormItem>
+                            )}
+                        />
+                         <FormField
+                            control={form.control}
+                            name="password"
+                            render={({ field }) => (
+                                <FormItem>
+                                    <FormLabel>Password</FormLabel>
+                                    <FormControl>
+                                        <Input type="password" placeholder="••••••••" {...field} />
+                                    </FormControl>
+                                    <FormMessage />
+                                </FormItem>
+                            )}
+                        />
+                        <Button type="submit" className="w-full" disabled={loading}>
+                            {loading ? 'Signing in...' : 'Sign In'}
+                        </Button>
+                    </form>
+                </Form>
+                <div className="relative">
+                    <div className="absolute inset-0 flex items-center">
+                        <span className="w-full border-t" />
+                    </div>
+                    <div className="relative flex justify-center text-xs uppercase">
+                        <span className="bg-card px-2 text-muted-foreground">
+                            Or continue with
+                        </span>
+                    </div>
+                </div>
                 <Button 
                     variant="outline" 
                     className="w-full justify-center transition-transform duration-200 hover:scale-105"
@@ -45,15 +111,18 @@ export default function SignInPage() {
                     disabled={loading}
                 >
                     <GoogleIcon className="h-5 w-5 mr-2" />
-                    {loading ? 'Signing in...' : 'Sign in with Google'}
+                    Sign in with Google
                 </Button>
             </CardContent>
             <CardFooter className="flex flex-col text-center text-sm text-muted-foreground">
-                <p>By signing in, you agree to our</p>
                 <p>
-                    <Link href="/terms" className="underline hover:text-primary">Terms of Service</Link> and <Link href="/privacy" className="underline hover:text-primary">Privacy Policy</Link>.
+                    Don't have an account?{' '}
+                    <Link href="/auth/signup" className="underline hover:text-primary font-medium">
+                        Sign up
+                    </Link>
                 </p>
             </CardFooter>
         </Card>
     );
 }
+
