@@ -1,7 +1,13 @@
+
+"use client";
+
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { useAuth } from '@/hooks/use-auth';
 import { GraduationCap } from 'lucide-react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { useEffect } from 'react';
 
 // Using inline SVGs for brand icons as lucide-react doesn't have them.
 const GitHubIcon = (props: React.SVGProps<SVGSVGElement>) => (
@@ -27,6 +33,15 @@ const LinkedInIcon = (props: React.SVGProps<SVGSVGElement>) => (
 
 
 export default function SignInPage() {
+    const { user, signInWithGoogle, loading } = useAuth();
+    const router = useRouter();
+
+    useEffect(() => {
+        if (user) {
+            router.push('/dashboard');
+        }
+    }, [user, router]);
+
     return (
         <Card className="w-full max-w-md shadow-2xl">
             <CardHeader className="text-center">
@@ -37,15 +52,20 @@ export default function SignInPage() {
                 <CardDescription>Sign in to access your student dashboard.</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
-                <Button variant="outline" className="w-full justify-center transition-transform duration-200 hover:scale-105">
+                <Button 
+                    variant="outline" 
+                    className="w-full justify-center transition-transform duration-200 hover:scale-105"
+                    onClick={signInWithGoogle}
+                    disabled={loading}
+                >
                     <GoogleIcon className="h-5 w-5 mr-2" />
-                    Sign in with Google
+                    {loading ? 'Signing in...' : 'Sign in with Google'}
                 </Button>
-                <Button variant="outline" className="w-full justify-center transition-transform duration-200 hover:scale-105">
+                <Button variant="outline" className="w-full justify-center transition-transform duration-200 hover:scale-105" disabled>
                     <GitHubIcon className="h-5 w-5 mr-2" />
                     Sign in with GitHub
                 </Button>
-                <Button variant="outline" className="w-full justify-center transition-transform duration-200 hover:scale-105">
+                <Button variant="outline" className="w-full justify-center transition-transform duration-200 hover:scale-105" disabled>
                     <LinkedInIcon className="h-5 w-5 mr-2" />
                     Sign in with LinkedIn
                 </Button>
@@ -55,9 +75,6 @@ export default function SignInPage() {
                 <p>
                     <Link href="/terms" className="underline hover:text-primary">Terms of Service</Link> and <Link href="/privacy" className="underline hover:text-primary">Privacy Policy</Link>.
                 </p>
-                 <Link href="/dashboard" className="mt-4 text-primary hover:underline">
-                    Continue to Dashboard &rarr;
-                </Link>
             </CardFooter>
         </Card>
     );
