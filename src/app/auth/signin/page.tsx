@@ -37,15 +37,15 @@ export default function SignInPage() {
                 <CardDescription>Sign in to access your student dashboard.</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
-                <Button variant="outline" className="w-full justify-center">
+                <Button variant="outline" className="w-full justify-center transition-transform duration-200 hover:scale-105">
                     <GoogleIcon className="h-5 w-5 mr-2" />
                     Sign in with Google
                 </Button>
-                <Button variant="outline" className="w-full justify-center">
+                <Button variant="outline" className="w-full justify-center transition-transform duration-200 hover:scale-105">
                     <GitHubIcon className="h-5 w-5 mr-2" />
                     Sign in with GitHub
                 </Button>
-                <Button variant="outline" className="w-full justify-center">
+                <Button variant="outline" className="w-full justify-center transition-transform duration-200 hover:scale-105">
                     <LinkedInIcon className="h-5 w-5 mr-2" />
                     Sign in with LinkedIn
                 </Button>
