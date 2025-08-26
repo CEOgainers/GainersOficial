@@ -98,7 +98,7 @@ export default function TaskList() {
             <CardHeader>
                 <CardTitle className="text-2xl font-headline">Your Roadmap to Success</CardTitle>
                 <div className="flex items-center gap-4 pt-2">
-                    <Progress value={progress} className="flex-grow" />
+                    <Progress value={progress} className="flex-grow h-3" />
                     <span className="text-sm font-bold text-primary">{Math.round(progress)}%</span>
                 </div>
             </CardHeader>
@@ -139,7 +139,7 @@ export default function TaskList() {
                                     {task.status === 'completed' ? 'Done' : 'Complete Task'}
                                 </Button>
                             </div>
-                            {index < tasks.length - 1 && <Separator className="my-2 mx-auto w-[calc(100%-4rem)]"/>}
+                            {index < tasks.length - 1 && <div className="h-4 w-px bg-border mx-auto" style={{marginLeft: '2rem'}} />}
                         </div>
                     ))}
                 </div>

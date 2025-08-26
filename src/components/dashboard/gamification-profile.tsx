@@ -67,7 +67,7 @@ export default function GamificationProfile() {
         <div className="flex-1">
           <CardTitle className="text-xl font-bold">{profile.name}</CardTitle>
           <CardDescription className="flex items-center gap-2 text-primary">
-            <Trophy className="h-5 w-5 text-accent-foreground" fill="var(--accent)"/> Level {profile.level}
+            <Trophy className="h-5 w-5 text-accent" fill="hsl(var(--accent))"/> Level {profile.level}
           </CardDescription>
         </div>
       </CardHeader>
