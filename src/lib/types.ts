@@ -13,3 +13,14 @@ export interface UserProfile {
   xp: number;
   xpForNextLevel: number;
 }
+
+export interface FeedbackComment {
+    id: string;
+    text: string;
+    author: string;
+}
+
+export interface HighlightedContent {
+    text: string;
+    commentId: string | null;
+}

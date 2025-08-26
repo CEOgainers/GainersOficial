@@ -7,9 +7,8 @@ import { Button } from "../ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "../ui/dialog";
 import { Progress } from "../ui/progress";
-import { ScrollArea } from "../ui/scroll-area";
-import { Separator } from "../ui/separator";
 import { Skeleton } from "../ui/skeleton";
+import DocumentFeedbackView from "./document-feedback-view";
 
 const initialTasks: Task[] = [
   { id: 1, title: "Create Your Account", description: "Complete your profile setup.", status: "completed", action: null },
@@ -19,18 +18,6 @@ const initialTasks: Task[] = [
   { id: 5, title: "Module 1: Getting Started", description: "Begin your learning journey with the first module.", status: "locked", action: null },
   { id: 6, title: "Module 2: Core Concepts", description: "Dive deep into the core concepts of the subject.", status: "locked", action: null },
 ];
-
-function DocumentFeedbackView() {
-    return (
-        <ScrollArea className="h-96">
-        <div className="prose prose-sm p-4 font-body">
-            <h2 className="font-headline">Your Submitted Essay</h2>
-            <p>The historical significance of the Renaissance cannot be overstated. It was a fervent period of European cultural, artistic, political, and economic “rebirth” following the Middle Ages. <span className="bg-yellow-200/70 p-1 rounded-md shadow-sm">Comment: "Great opening! Clear and concise."</span> Generally described as taking place from the 14th century to the 17th century, the Renaissance promoted the rediscovery of classical philosophy, literature, and art. Some of the greatest thinkers, authors, statesmen, scientists, and artists in human history thrived during this era, while global exploration opened up new lands and cultures to European commerce. The Renaissance is credited with bridging the gap between the Middle Ages and modern-day civilization. <span className="bg-blue-200/70 p-1 rounded-md shadow-sm">Comment: "Could you expand on this transition? Add a specific example."</span></p>
-            <p>The foundations of the Renaissance can be traced to Florence, Italy, in the 13th century. It was here that the love for classical antiquity was rekindled. <span className="bg-green-200/70 p-1 rounded-md shadow-sm">Comment: "Excellent point. Maybe mention the role of the Medici family here?"</span> The period saw a flourishing of the arts, with masterpieces from Leonardo da Vinci, Michelangelo, and Raphael. Their work was characterized by a new sense of realism and humanism.</p>
-        </div>
-        </ScrollArea>
-    )
-}
 
 function TaskListSkeleton() {
     return (
@@ -123,10 +110,10 @@ export default function TaskList() {
                                         <DialogTrigger asChild>
                                             <Button variant="outline"><FileText className="mr-2 h-4 w-4" />View Feedback</Button>
                                         </DialogTrigger>
-                                        <DialogContent className="sm:max-w-2xl">
+                                        <DialogContent className="sm:max-w-3xl">
                                             <DialogHeader>
                                                 <DialogTitle>Document Feedback</DialogTitle>
-                                                <DialogDescription>Here are the comments on your submitted document.</DialogDescription>
+                                                <DialogDescription>Here are the comments on your submitted document. Hover over highlighted text to see comments.</DialogDescription>
                                             </DialogHeader>
                                             <DocumentFeedbackView />
                                         </DialogContent>
